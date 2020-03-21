@@ -179,7 +179,7 @@ Also a _**jcardsim**_ configuration file has to be created:
 ~$ cat << EOF > ~/jcardsim/jcardsim_IsoApplet.cfg
 com.licel.jcardsim.card.applet.0.AID=F276A288BCFBA69D34F31001
 com.licel.jcardsim.card.applet.0.Class=net.pwendland.javacard.pki.isoapplet.IsoApplet
-com.licel.jcardsim.card.ATR=3B90950104
+com.licel.jcardsim.card.ATR=3B80800101
 com.licel.jcardsim.vsmartcard.host=localhost
 com.licel.jcardsim.vsmartcard.port=35963
 EOF
