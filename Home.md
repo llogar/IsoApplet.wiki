@@ -1,7 +1,7 @@
 # IsoApplet jcardsim cheat sheet
 Here are the steps to compile and use/test [IsoApplet](https://github.com/philipWendland/IsoApplet) with a [jcardsim](https://github.com/arekinath/jcardsim) simulator and [_**vpcd**_ - virtual smartcard _**pcsc-lite**_ driver](https://github.com/frankmorgner/vsmartcard).
 ## Prerequisites
-I'll be using [**_Ubuntu 18.04.4 LTS_**](http://releases.ubuntu.com/18.04.4/), so if you are using another Linux flavour adjust accordingly...
+I'll be using [**_Ubuntu 20.04 LTS_**](http://releases.ubuntu.com/20.04/), so if you are using another Linux flavour adjust accordingly...
 
 Install needed packages:
 ```
@@ -123,24 +123,31 @@ and define `JAVA_HOME` environment variable
 ```
 ## Building _**jcardsim**_
 The original [jcardsim](https://github.com/licel/jcardsim) does not support _**vpcd**_, so I'll use the [arekinath fork](https://github.com/arekinath/jcardsim) which has _**vpcd**_ support built in.
+
+**Edit: the arekinath patch was merged into licel's repo, so we can use it**
 ```
-~$ git clone https://github.com/arekinath/jcardsim
-Cloning into 'jcardsim'...
-remote: Enumerating objects: 4324, done.
-remote: Total 4324 (delta 0), reused 0 (delta 0), pack-reused 4324
-Receiving objects: 100% (4324/4324), 4.86 MiB | 3.75 MiB/s, done.
-Resolving deltas: 100% (2289/2289), done.
+~$ git clone https://github.com/licel/jcardsim
+loning into 'jcardsim'...
+remote: Enumerating objects: 12, done.
+remote: Counting objects: 100% (12/12), done.
+remote: Compressing objects: 100% (8/8), done.
+remote: Total 4377 (delta 0), reused 8 (delta 0), pack-reused 4365
+Receiving objects: 100% (4377/4377), 4.87 MiB | 2.11 MiB/s, done.
+Resolving deltas: 100% (2305/2305), done.
 
 ~$ cd ~/jcardsim
 ```
 Just for the record, let's check the revision we'll be using:
 ```
 ~/jcardsim$ git log -1
-commit 0f4bd9e79b6d783f8cbfb4c84fa38329df3a9eab (HEAD -> master, origin/master, origin/HEAD)
-Author: Alex Wilson <alex.wilson@joyent.com>
-Date:   Sun Mar 31 12:52:59 2019 -0700
+commit 6c0cd78d2e4059a9198379cc4fc1123920600430 (HEAD -> master, origin/master, origin/HEAD)
+Merge: 6b438bc a47a980
+Author: Licel Corporation <licel@users.noreply.github.com>
+Date:   Tue May 5 12:07:15 2020 +0100
 
-    Add support for signPreComputedHash with ECDSA
+    Merge pull request #154 from arekinath/vpcd-pr
+    
+    Add basic support for connecting to vsmartcard/vpcd
 ```
 Tell _**jcardsim**_ where javacard sdks can be found:
 ```
@@ -194,7 +201,7 @@ One could use `jdb` instead of `java` to start a debugging session.
 
 Then the applet has to be installed using the `opensc-tool` (from another shell window):
 ```
-opensc-tool --card-driver default --send-apdu "80:B8:00:00:1A:0C:F2:76:A2:88:BC:FB:A6:9D:34:F3:10:01:0C:F2:76:A2:88:BC:FB:A6:9D:34:F3:10:01:00"
+~$ opensc-tool --card-driver default --send-apdu "80:B8:00:00:1A:0C:F2:76:A2:88:BC:FB:A6:9D:34:F3:10:01:0C:F2:76:A2:88:BC:FB:A6:9D:34:F3:10:01:00"
 Using reader with a card: Virtual PCD 00 00
 Sending: 80 B8 00 00 1A 0C F2 76 A2 88 BC FB A6 9D 34 F3 10 01 0C F2 76 A2 88 BC FB A6 9D 34 F3 10 01 00 
 Received (SW1=0x90, SW2=0x00):
