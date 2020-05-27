@@ -121,10 +121,21 @@ and define `JAVA_HOME` environment variable
 ```
 ~$ export JAVA_HOME=$HOME/jdk1.8.0_241/
 ```
+or you can install it with `apt install` and set it as default _java_ compiler:
+```
+~$ sudo apt install openjdk-8-jdk
+[sudo] password for iso: ****
+...
+done.
+
+~$ sudo update-java-alternatives -s java-1.8.0-openjdk-amd64
+```
 ## Building _**jcardsim**_
 The original [jcardsim](https://github.com/licel/jcardsim) does not support _**vpcd**_, so I'll use the [arekinath fork](https://github.com/arekinath/jcardsim) which has _**vpcd**_ support built in.
 
-**Edit: the arekinath patch was merged into licel's repo, so we can use it**
+**Edit1: the arekinath patch was merged into licel's repo, so we can use it**
+
+**Edit2: ...or we can also use my fork which has some fixes and can also simulate card insertion and removal**
 ```
 ~$ git clone https://github.com/licel/jcardsim
 loning into 'jcardsim'...
