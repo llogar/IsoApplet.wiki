@@ -112,24 +112,6 @@ Install:
 ```
 ~/vsmartcard/virtualsmartcard$ sudo make install
 ```
-## Installing _**Java SE Development Kit 8**_
-As per [jcardsim build instructions](https://jcardsim.org/docs/getting-source-compiling) _**Java SE Development Kit 8**_ is needed. You can download it [here](https://www.oracle.com/java/technologies/javase/javase-jdk8-downloads.html). Once you download it, untar it:
-```
-~$ tar -zxf ~/Downloads/jdk-8u241-linux-x64.tar.gz -C $HOME
-```
-and define `JAVA_HOME` environment variable
-```
-~$ export JAVA_HOME=$HOME/jdk1.8.0_241/
-```
-or you can install it with `apt install` and set it as default _java_ compiler:
-```
-~$ sudo apt install openjdk-8-jdk
-[sudo] password for iso: ****
-...
-done.
-
-~$ sudo update-java-alternatives -s java-1.8.0-openjdk-amd64
-```
 ## Building _**jcardsim**_
 The original [jcardsim](https://github.com/licel/jcardsim) does not support _**vpcd**_, so I'll use the [arekinath fork](https://github.com/arekinath/jcardsim) which has _**vpcd**_ support built in.
 
@@ -162,7 +144,7 @@ Date:   Tue May 5 12:07:15 2020 +0100
 ```
 Tell _**jcardsim**_ where javacard sdks can be found:
 ```
-~/jcardsim$ export JC_CLASSIC_HOME=$HOME/IsoApplet/ext/sdks/jc305u1_kit
+~/jcardsim$ export JC_CLASSIC_HOME=$HOME/IsoApplet/ext/sdks/jc305u3_kit
 ~/jcardsim$ export JC_CLASSPATH=$JC_CLASSIC_HOME/lib
 ```
 Compile the _**jcardsim**_:
