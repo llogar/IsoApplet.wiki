@@ -188,7 +188,7 @@ That's all. Let's see if it works...
 ## Testing the _**IsoApplet**_ with _**jcardsim**_
 First the simulator has to be started:
 ```
-~$ java -noverify -classpath "$HOME/jcardsim/target/jcardsim-3.0.5-SNAPSHOT.jar:$HOME/IsoApplet/src" com.licel.jcardsim.remote.VSmartCard ~/jcardsim/jcardsim_IsoApplet.cfg
+~$ java -classpath "$HOME/jcardsim/target/jcardsim-3.0.5-SNAPSHOT.jar:$HOME/IsoApplet/src" com.licel.jcardsim.remote.VSmartCard ~/jcardsim/jcardsim_IsoApplet.cfg
 ```
 One could use `jdb` instead of `java` to start a debugging session.
 
